@@ -29,6 +29,24 @@ A complete system for analyzing and visualizing Git statistics, available in two
 
 ## 📦 Installation
 
+There are three ways to use the project. They don't depend on each other: pick the one that fits.
+
+- **VS Code extension.** Download `git-activity-reports-<version>.vsix` from the
+  [Releases page](https://github.com/minnogit/git-activity-reports/releases) and install it from VS Code (Extensions → "…" menu → "Install from
+  VSIX...") or with `code --install-extension git-activity-reports-<version>.vsix`. The scripts are
+  already inside the `.vsix`: you don't need the `.deb` or a clone. You still need the
+  [requirements](#2-requirements) (Git, Bash with GNU `date`, Python 3 with `pandas` and `matplotlib`).
+  Usage: [VS Code Extension](#-vs-code-extension).
+- **Command line on Debian/Ubuntu.** Download `git-activity-reports_<version>_all.deb` from the same
+  [Releases page](https://github.com/minnogit/git-activity-reports/releases) and install it with `sudo apt install ./git-activity-reports_<version>_all.deb`:
+  it puts the scripts in `/usr/local/bin`, with the `gitstats`/`gitstats-multi` commands, and pulls in
+  the Python dependencies. Then go straight to the [Quick Start](#-quick-start).
+- **Command line from a clone** (other distributions, macOS, or to change the scripts): follow the
+  steps below.
+
+The extension is not published on the VS Code Marketplace: it does not run on native Windows, so it
+is distributed only through the Releases page. A `.vsix` installed by hand does not update itself.
+
 ### 1. Download the project
 
 ```bash
@@ -36,10 +54,6 @@ git clone https://github.com/minnogit/git-activity-reports.git ~/git-activity-re
 cd ~/git-activity-reports
 chmod +x *.sh *.py
 ```
-
-Alternatively, on Debian/Ubuntu you can install the **`.deb` package** from the repository's Releases
-page: it sets everything up in `/usr/local/bin` (including the `gitstats`/`gitstats-multi` commands) —
-in that case you can skip the rest of this section and go straight to the [Quick Start](#-quick-start).
 
 ### 2. Requirements
 
@@ -1691,10 +1705,11 @@ gitstats-multi --file repos.txt 2025-12-01 2025-12-31
 
 The [`vscode-extension/`](vscode-extension/) folder contains an extension that calls the same
 collectors and plotters from Visual Studio Code, without opening a terminal: from the Command Palette
-(`Ctrl+Shift+P`) you choose **Git Activity: Analizza Progetto Corrente** (Analyze Current Project) or **Analizza Tutto il
-Workspace (Multi-Repo)** (Analyze Entire Workspace) and the chart opens in a panel. A third command, **Analizza il Mio Lavoro** (Analyze My Work), shows the same report but only for you (identity from `git config user.email` or from the `git-activity.author` setting). The extension contains no analysis logic
+(`Ctrl+Shift+P`) you choose **Git Activity: Analyze Current Project** or **Analyze Whole
+Workspace (Multi-Repo)** and the chart opens in a panel. A third command, **Analyze My Work**, shows the same report but only for you (identity from `git config user.email` or from the `git-activity.author` setting). The extension contains no analysis logic
 of its own: it uses the scripts of this repository, already included in its `.vsix` package.
 
 It requires the same prerequisites as the scripts (Linux/macOS with bash and GNU `date`, Git, Python 3
-with `pandas` and `matplotlib`). Installation, settings (date range, output
-folder) and usage are in the [extension README](vscode-extension/README.md).
+with `pandas` and `matplotlib`). Install it from the `.vsix` on the [Releases page](https://github.com/minnogit/git-activity-reports/releases) (see
+[Installation](#-installation)); settings (date range, output folder) and usage are in the
+[extension README](vscode-extension/README.md).

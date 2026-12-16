@@ -53,7 +53,19 @@ order (`resolveScriptPaths` in `src/extension.ts`):
    the extension runs from there and `copy-bundled` has never been run.
 3. The same script names on the `PATH`, as installed by the project's `.deb` package.
 
-### From a VSIX
+### From the Releases page (recommended)
+
+Download `git-activity-reports-<version>.vsix` from the [Releases page](https://github.com/minnogit/git-activity-reports/releases) and install it:
+
+```bash
+code --install-extension git-activity-reports-<version>.vsix
+```
+
+or, from VS Code: Extensions (Ctrl+Shift+X) → "…" menu → "Install from VSIX...". The `.vsix`
+already contains the scripts (`bundled/`): you don't need the `.deb` package. A `.vsix` installed by
+hand does not update itself: check the Releases page for new versions.
+
+### Building the VSIX yourself
 
 ```bash
 cd vscode-extension
@@ -74,7 +86,8 @@ Alternatively, from VS Code: Extensions (Ctrl+Shift+X) → "…" menu → "Insta
 
 ### Marketplace
 
-The extension is not (yet) published on the VS Code Marketplace.
+The extension is not published on the VS Code Marketplace: it does not run on native Windows,
+so it is distributed only through the GitHub Releases page.
 
 ## Usage
 

@@ -58,7 +58,19 @@ questo ordine (`resolveScriptPaths` in `src/extension.ts`):
   `plot_multiproject.py` fallisce senza queste dipendenze anche se il resto funziona.
 - [Node.js](https://nodejs.org/) solo se compili l'estensione da sorgente.
 
-### Opzione A — Installazione da VSIX (autosufficiente)
+### Dalla pagina Release (consigliato)
+
+Scarica `git-activity-reports-<versione>.vsix` dalla [pagina Release](https://github.com/minnogit/git-activity-reports/releases) e installalo:
+
+```bash
+code --install-extension git-activity-reports-<versione>.vsix
+```
+
+oppure, da VS Code: Estensioni (Ctrl+Shift+X) → menu "…" → "Install from VSIX...". Il `.vsix`
+contiene già gli script (`bundled/`): non serve il pacchetto `.deb`. Un `.vsix` installato a mano
+non si aggiorna da solo: controlla la pagina Release per le nuove versioni.
+
+### Opzione A — Compilare il VSIX da sorgente
 
 Questa è l'opzione per un utilizzo "normale" (non da sviluppatore dell'estensione): il
 `.vsix` include già gli script necessari (`bundled/`, vedi sopra), non serve installare
@@ -95,7 +107,8 @@ Utile se stai modificando l'estensione o non vuoi installare nulla stabilmente:
 
 ### Marketplace
 
-L'estensione non è (ancora) pubblicata su VS Code Marketplace.
+L'estensione non è pubblicata sul Marketplace di VS Code: non funziona su Windows nativo, quindi
+si distribuisce solo dalla pagina Release di GitHub.
 
 ## Uso
 

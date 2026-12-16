@@ -29,6 +29,24 @@ Sistema completo per analizzare e visualizzare statistiche Git, disponibile in d
 
 ## 📦 Installazione
 
+Ci sono tre modi di usare il progetto, indipendenti tra loro: scegli quello che ti serve.
+
+- **Estensione VS Code.** Scarica `git-activity-reports-<versione>.vsix` dalla
+  [pagina Release](https://github.com/minnogit/git-activity-reports/releases) e installalo da VS Code (Estensioni → menu "…" → "Install from
+  VSIX...") oppure con `code --install-extension git-activity-reports-<versione>.vsix`. Gli script
+  sono già dentro il `.vsix`: non servono né il `.deb` né un clone. Servono comunque i
+  [requisiti](#2-requisiti) (Git, Bash con GNU `date`, Python 3 con `pandas` e `matplotlib`).
+  Uso: [Estensione VS Code](#-estensione-vs-code).
+- **Riga di comando su Debian/Ubuntu.** Scarica `git-activity-reports_<versione>_all.deb` dalla stessa
+  [pagina Release](https://github.com/minnogit/git-activity-reports/releases) e installalo con `sudo apt install ./git-activity-reports_<versione>_all.deb`:
+  mette gli script in `/usr/local/bin`, con i comandi `gitstats`/`gitstats-multi`, e installa le
+  dipendenze Python. Poi vai direttamente alla [Guida Rapida](#-guida-rapida).
+- **Riga di comando da un clone** (altre distribuzioni, macOS, o per modificare gli script): segui i
+  passi qui sotto.
+
+L'estensione non è pubblicata sul Marketplace di VS Code: non funziona su Windows nativo, quindi si
+distribuisce solo dalla pagina Release. Un `.vsix` installato a mano non si aggiorna da solo.
+
 ### 1. Scarica il progetto
 
 ```bash
@@ -36,10 +54,6 @@ git clone https://github.com/minnogit/git-activity-reports.git ~/git-activity-re
 cd ~/git-activity-reports
 chmod +x *.sh *.py
 ```
-
-In alternativa, su Debian/Ubuntu puoi installare il **pacchetto `.deb`** dalla pagina Release del
-repository: mette già tutto pronto in `/usr/local/bin` (inclusi i comandi `gitstats`/`gitstats-multi`) —
-in tal caso puoi saltare il resto di questa sezione e andare direttamente alla [Guida Rapida](#-guida-rapida).
 
 ### 2. Requisiti
 
@@ -1697,5 +1711,6 @@ Workspace (Multi-Repo)** e il grafico si apre in un pannello. Un terzo comando, 
 analisi propria: usa gli script di questo repository, già inclusi nel suo pacchetto `.vsix`.
 
 Richiede gli stessi prerequisiti degli script (Linux/macOS con bash e GNU `date`, Git, Python 3
-con `pandas` e `matplotlib`). Installazione, impostazioni (intervallo di date, cartella di
-output) e uso sono nel [README dell'estensione](vscode-extension/README.md).
+con `pandas` e `matplotlib`). Si installa dal `.vsix` della [pagina Release](https://github.com/minnogit/git-activity-reports/releases) (vedi
+[Installazione](#-installazione)); impostazioni (intervallo di date, cartella di output) e uso sono
+nel [README dell'estensione](vscode-extension/README.it.md).
