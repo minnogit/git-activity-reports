@@ -1,4 +1,4 @@
-name: Build Debian Package
+name: Build release packages (.deb and .vsix)
 
 on:
   push:
@@ -93,6 +93,31 @@ jobs:
       run: |
         dpkg-deb --info git-activity-reports_${{ env.VERSION }}_all.deb
         dpkg-deb --contents git-activity-reports_${{ env.VERSION }}_all.deb
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: npm
+        cache-dependency-path: vscode-extension/package-lock.json
+
+    # Estensione VS Code: stessa versione del tag, così .deb e .vsix hanno lo stesso numero.
+    # "vsce package" lancia vscode:prepublish, che copia i quattro script in bundled/
+    # (scripts/copy-bundled.js) e compila: il .vsix è autosufficiente, non serve il .deb.
+    - name: Build VS Code extension
+      working-directory: vscode-extension
+      run: |
+        npm ci
+        npm version "${VERSION}" --no-git-tag-version --allow-same-version
+        npx --yes @vscode/vsce@3 package -o "../git-activity-reports-${VERSION}.vsix"
+
+    - name: Validate VS Code extension
+      run: |
+        unzip -l git-activity-reports-${{ env.VERSION }}.vsix | tee vsix-contents.txt
+        for f in git_stats_collector.sh git_multiproject_stats_collector.sh plot_git.py plot_multiproject.py; do
+          grep -q "extension/bundled/$f" vsix-contents.txt || { echo "manca bundled/$f nel .vsix"; exit 1; }
+        done
+        grep -q "extension/out/extension.js" vsix-contents.txt
+
     - name: Cleanup
       if: always()
       run: |
@@ -103,12 +128,19 @@ jobs:
       with:
         files: |
           git-activity-reports_${{ env.VERSION }}_all.deb
+          git-activity-reports-${{ env.VERSION }}.vsix
         name: Release v${{ env.VERSION }}
         tag_name: ${{ github.ref }}
         body: |
-          Release automatico del pacchetto Debian per la versione ${{ env.VERSION }}
-          
-          Contiene:
+          Release automatico per la versione ${{ env.VERSION }}: pacchetto Debian ed estensione VS Code.
+
+          - `git-activity-reports_${{ env.VERSION }}_all.deb`: gli script da riga di comando in /usr/local/bin.
+          - `git-activity-reports-${{ env.VERSION }}.vsix`: l'estensione VS Code, con gli script già inclusi
+            (non serve anche il .deb). Si installa con "Install from VSIX..." o
+            `code --install-extension git-activity-reports-${{ env.VERSION }}.vsix`.
+            Richiede Python 3 con pandas e matplotlib; non supporta Windows nativo (sì con WSL).
+
+          Il pacchetto Debian contiene:
           - Strumenti di analisi Git per singolo e multi-repository
           - Script semplificati gitstats e gitstats-multi
           - Dipendenze automatiche: bash, git, python3, python3-pandas, python3-matplotlib, python3-numpy

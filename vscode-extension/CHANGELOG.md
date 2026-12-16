@@ -1,6 +1,8 @@
 # Changelog
 
-## [Non rilasciato]
+## [0.4.0] - 2026-12-16
+
+Da questa versione l'estensione ha lo stesso numero di versione del progetto (tag `v*`), e il `.vsix` è allegato alle release GitHub accanto al pacchetto `.deb`.
 
 ### Aggiunto
 - Comando «Analizza il Mio Lavoro» e impostazione `git-activity.author`: gli stessi report filtrati su una persona (nome o email; con l'email sono incluse le identità unite dagli alias o da un `.mailmap`). Con il filtro il report del singolo repository non include l'ownership.

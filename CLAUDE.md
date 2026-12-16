@@ -62,7 +62,10 @@ suite/extension.test.ts` (fumo: l'estensione si attiva e registra i comandi prev
 Il workflow `.github/workflows/build-deb.yml` si attiva sui tag `v*` e pacchettizza
 `git_stats_collector.sh`, `git_multiproject_stats_collector.sh`, `plot_git.py`, `plot_multiproject.py`
 installandoli in `/usr/local/bin`, con `gitstat.sh`/`gitstat-multi.sh` rinominati `gitstats`/`gitstats-multi`.
-Se si rinominano o spostano questi file, aggiornare anche quel workflow.
+Lo stesso workflow crea anche il `.vsix` dell'estensione (`vsce package` in `vscode-extension/`, con la
+versione presa dal tag tramite `npm version --no-git-tag-version`) e lo allega alla release accanto al
+`.deb`: una sola versione per entrambi, e il `.vsix` non si committa (è in `.gitignore`).
+Se si rinominano o spostano questi file, aggiornare anche quel workflow (e `vscode-extension/scripts/copy-bundled.js`).
 
 ## Architettura
 
